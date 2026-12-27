@@ -84,7 +84,7 @@
 
 ## Axis B — 릴레이 라우팅 백엔드(디스패치 측)
 
-릴레이 프록시 경로 `/api/v1/relay/chat/completions` 만이 디스패치 백엔드를 선택합니다. 기본 `/api/v1/chat/completions` 표면은 절대 `routingBackend.ts` 참조하지 않습니다.
+릴레이 프록시 경로 `/api/v1/relay/chat/completions` 디스패치 백엔드를 선택합니다. `/v1/chat/completions` 및 `/v1/messages` `src/shared/services/bifrost/bifrostRouting.ts` 통해 동일한 설정을 읽고 기본 파이프라인에서 일부 요청을 유지합니다. [Bifrost 엔드포인트를](../frameworks/EMBEDDED-SERVICES.md#44-bifrost-endpoints-8-routes) 참조하세요.
 
 - **선택** (`resolveRelayRoutingBackend`): 단일 전역 환경 토글 — `OMNIROUTE_RELAY_BACKEND` / `RELAY_ROUTING_BACKEND` ∈ {`ts`, `bifrost`, `auto`}. 설정하지 않으면 Bifrost가 구성될 때 + `auto` 활성화되고, 그렇지 않으면 `ts` 활성화됩니다.
 - **행동:**
